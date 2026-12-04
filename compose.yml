@@ -1,0 +1,17 @@
+services:
+  gateway:
+    build: .
+    environment:
+      UPSTREAMS: http://origin1:8080,http://origin2:8080
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [origin1, origin2]
+  origin1:
+    build: .
+    environment:
+      MODE: upstream
+      NAME: origin1
+  origin2:
+    build: .
+    environment:
+      MODE: upstream
+      NAME: origin2
